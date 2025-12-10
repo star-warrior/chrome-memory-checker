@@ -7,7 +7,7 @@ A lightweight Google Chrome Extension that monitors the memory usage (JavaScript
 - **Popup Dashboard**: View a list of all active tabs and their current memory usage in MB.
 - **Real-time Monitoring**: Background process checks the active tab's memory usage every minute (or on reload).
 - **High Memory Alerts**:
-  - **System Notification**: Receive a desktop notification if a tab exceeds the memory threshold (default: 100MB).
+  - **System Notification**: Receive a desktop notification if a tab exceeds the memory threshold (default: 200MB).
   - **In-Page Warning**: A red warning banner appears directly on the web page if it consumes too much memory.
 
 ## Installation

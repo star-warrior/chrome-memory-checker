@@ -20,7 +20,7 @@ function checkMemory() {
 
                 if (response && response.memory) {
                     console.log("Memory usage:", response.memory, "MB");
-                    if (response.memory > 100) {
+                    if (response.memory > 200) {
                         console.log("Threshold exceeded. Triggering alert.");
                         chrome.notifications.create({
                             type: "basic",
