@@ -1,0 +1,154 @@
+/* Global Styles */
+body {
+  width: 400px;
+  max-height: 550px;
+  margin: 0;
+  margin-bottom: 16px;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 20px;
+  border: none;
+}
+
+h1 {
+    margin: 0 0 16px 0 ; 
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d0d0d0;
+}
+
+/* Header & Search */
+.header {
+  position: sticky;
+  top: 0;
+  background: #eee;
+  padding-bottom: 12px;
+  z-index: 10;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.search-bar:focus-within {
+  background-color: #ffffff;
+  border-color: #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar svg {
+  color: #888;
+  margin-right: 8px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #999;
+}
+
+/* Tab List */
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tab Card */
+.tab-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tab-row:hover {
+  background-color: #fafafa;
+  border-color: #e8e8e8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  transform: translateY(-1px);
+}
+
+.tab-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0; /* Enable text truncation */
+}
+
+.tab-favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.tab-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Memory Badge */
+.memory-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: #f0f2f5;
+  color: #555;
+  white-space: nowrap;
+  margin-left: 10px;
+  transition: background-color 0.2s;
+}
+
+.memory-badge.high-usage {
+  background-color: #ffecec;
+  color: #d32f2f;
+}
+
+/* Loading State */
+.loading {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  padding: 40px;
+}

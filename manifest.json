@@ -3,6 +3,12 @@
   "name": "Chrome Tab Memory Monitor",
   "version": "1.0",
   "description": "Monitors memory usage of browser tabs.",
+  "icons": {
+    "128": "assets/icon.png",
+    "64": "assets/icon.png",
+    "32": "assets/icon.png",
+    "16": "assets/icon.png"
+  },
   "permissions": [
     "tabs",
     "activeTab",
@@ -27,8 +33,5 @@
   },
   "background": {
     "service_worker": "background.js"
-  },
-  "icons": {
-    "128": "assets/icon.png"
   }
 }

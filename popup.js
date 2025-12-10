@@ -1,18 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
     const tabList = document.getElementById('tabList');
+    const searchInput = document.getElementById('searchInput');
+    let allTabs = [];
 
-    chrome.tabs.query({ currentWindow: true }, (tabs) => {
-        tabList.innerHTML = ''; // Clear loading message
+    // Function to render tabs
+    function renderTabs(tabsToRender) {
+        tabList.innerHTML = '';
 
-        tabs.forEach((tab) => {
+        if (tabsToRender.length === 0) {
+            const emptyState = document.createElement('div');
+            emptyState.className = 'loading';
+            emptyState.textContent = 'No tabs found.';
+            tabList.appendChild(emptyState);
+            return;
+        }
+
+        tabsToRender.forEach((tab) => {
             const row = document.createElement('div');
             row.className = 'tab-row';
+
+            // Click to switch to tab
+            row.onclick = () => {
+                chrome.tabs.update(tab.id, { active: true });
+                chrome.windows.update(tab.windowId, { focused: true });
+            };
+
+            const infoDiv = document.createElement('div');
+            infoDiv.className = 'tab-info';
+
+            // Favicon
+            const favicon = document.createElement('img');
+            favicon.className = 'tab-favicon';
+            favicon.src = tab.favIconUrl || 'assets/icon.png'; // Fallback to extension icon
+            favicon.onerror = () => { favicon.src = 'assets/icon.png'; }; // Handle broken images
+            infoDiv.appendChild(favicon);
 
             const titleSpan = document.createElement('span');
             titleSpan.className = 'tab-title';
             titleSpan.textContent = tab.title;
-            titleSpan.title = tab.title; // Tooltip for full title
-            row.appendChild(titleSpan);
+            titleSpan.title = tab.title;
+            infoDiv.appendChild(titleSpan);
+
+            row.appendChild(infoDiv);
 
             const badge = document.createElement('span');
             badge.className = 'memory-badge';
@@ -44,5 +73,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
+    }
+
+    // Initial load
+    chrome.tabs.query({ currentWindow: true }, (tabs) => {
+        allTabs = tabs;
+        renderTabs(allTabs);
+    });
+
+    // Search functionality
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filteredTabs = allTabs.filter(tab =>
+            tab.title.toLowerCase().includes(query) ||
+            (tab.url && tab.url.toLowerCase().includes(query))
+        );
+        renderTabs(filteredTabs);
     });
 });
